@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doces Da Mari — Bolos de Pote & Doces</title>
+  <meta name="description" content="Doces Da Mari — bolos de pote e doces artesanais. Faça seu pedido pelo WhatsApp e acompanhe o preparo até ficar pronto!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --rose:#ffd6e0;      /* rosa doce */
+      --rose-2:#ffecf1;    /* rosa clarinho */
+      --choco:#6b3b2a;     /* chocolate */
+      --caramel:#b2704e;   /* caramelo */
+      --cream:#fff9f5;     /* creme */
+      --mint:#e9fff4;      /* verdinho leve */
+      --accent:#ff8fb1;    /* destaque */
+      --ok:#2e7d32;        /* pronto */
+      --warn:#e6a700;      /* preparando */
+      --muted:#8b6f63;     /* texto secundário */
+      --shadow: 0 10px 30px rgba(107,59,42,.15);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--cream);color:#3d2b23;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    a{color:inherit}
+    .container{width:min(1100px,100%);padding:0 18px;margin:0 auto}
+    header{
+      position:sticky;top:0;z-index:20;background:rgba(255,255,255,.7);backdrop-filter:saturate(140%) blur(10px);
+      border-bottom:1px solid #f2e6e1
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:50%;
+      background: radial-gradient(120% 120% at 30% 20%, var(--rose) 0 40%, #fff 41% 60%, var(--caramel) 61% 100%);
+      box-shadow:var(--shadow);
+    }
+    .brand h1{font-size:22px;margin:0;color:var(--choco)}
+    .cta-row{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;transition:.2s box-shadow,.2s transform;text-decoration:none}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+    .btn-outline{background:#fff;color:var(--choco);border:1px solid #f0e2dc}
+
+    .hero{position:relative;overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:36px 0}
+    .badge{display:inline-block;background:var(--rose);color:var(--choco);padding:6px 12px;border-radius:999px;font-weight:600}
+    .hero h2{font-size:40px;line-height:1.1;margin:14px 0;color:var(--choco)}
+    .hero p{margin:0 0 18px;color:#5b453c}
+    .hero-card{background:linear-gradient(180deg,#fff,#fff3f6);border:1px solid #f3e4df;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .gallery .ph{
+      aspect-ratio: 4/3;border-radius:16px;overflow:hidden;position:relative;background:var(--rose-2);
+      display:flex;align-items:center;justify-content:center;border:1px dashed #f0cfd9;color:#a26f7b;font-weight:600
+    }
+    .gallery .ph::after{content: positionabsolute;bottom:10px;left:10px;font-size:12px;color:#885c66;background:rgba(255,255,255,.7);padding:4px 8px;border-radius:999px}
+  
+    .section{padding:26px 0}
+    .section h3{margin:0 0 12px;color:var(--choco)}
+    .card{background:#fff;border:1px solid #f1e3dd;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Menu */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .item{display:flex;gap:12px;padding:12px}
+    .thumb{width:84px;min-width:84px;aspect-ratio:1;border-radius:14px;background:linear-gradient(140deg,var(--rose),#fff);border:1px dashed #f1c9d7;display:flex;align-items:center;justify-content:center;font-weight:700;color:#a06271}
+    .info{flex:1}
+    .info h4{margin:2px 0;color:#4a3028}
+    .price{font-weight:700;color:var(--caramel)}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid #f0e2dc;background:#fff;font-weight:700;cursor:pointer}
+
+    /* Carrinho */
+    .cart{position:sticky;top:76px}
+    .cart-header{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid #f3e5de}
+    .cart-items{max-height:360px;overflow:auto}
+    .cart-item{display:grid;grid-template-columns: 1fr auto auto;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px dashed #f5e0d9}
+    .cart-item-qty{display:flex;align-items:center;gap:6px}
+    .summary{padding:14px;display:grid;gap:10px}
+    .summary select,.summary input, .summary textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #efdcd5;background:#fff}
+
+    /* Rastreador */
+    .tracker{padding:16px}
+    .steps{display:flex;gap:12px;flex-wrap:wrap}
+    .step{flex:1;min-width:140px;background:var(--mint);border:1px solid #d7f3e6;padding:12px;border-radius:12px}
+    .step h5{margin:0 0 6px}
+    .step small{color:#386150}
+
+    footer{margin-top:28px;padding:24px 0;background:linear-gradient(180deg,#fff, var(--rose-2));border-top:1px solid #f1e6e1}
+    .foot{display:grid;gap:10px}
+
+    @media (max-width: 880px){
+      .hero-inner{grid-template-columns:1fr}
+      .cart{position:static}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Doces Da Mari</h1>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-outline" href="https://www.instagram.com/docesdamari013/" target="_blank" rel="noopener">Instagram</a>
+        <a id="top-whatsapp" class="btn btn-primary" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="badge">Bolos de pote & doces artesanais</span>
+          <h2>Carinho em cada pote. <br>Peça agora e acompanhe seu pedido em tempo real.</h2>
+          <p>Entrega em Bertioga e região. Pagamento por Pix, débito e crédito.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#menu">Ver o cardápio</a>
+            <a class="btn btn-outline" href="#rastreador">Rastrear pedido</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="gallery"> 
+         <style>
+         img{ 
+            width: 80%;
+            }
+        
+     
+         </style>
+         <img src="C:\Users\Usuário\Documents\CURRÍCULO\Nova pasta\Doces Da Mari — Bolos de Pote & Doces_files\brigadeiro.png" alt="">
+         <img src="C:\Users\Usuário\Pictures\ninho.png" alt="">
+         <div><img src="C:\Users\Usuário\Pictures\choco2.png" alt=""></div>
+          
+          
+          <small style="display:block;margin-top:10px;color:#8f6f67">
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container" style="display:grid;grid-template-columns:1.3fr .7fr;gap:14px;align-items:start">
+        <div class="card">
+          <div style="padding:14px 14px 0"><h3>Cardápio</h3></div>
+          <div class="menu-grid" id="menu-grid" style="padding:0 14px 14px">
+            <!-- Itens gerados via JS -->
+          </div>
+        </div>
+
+        <aside class="card cart" id="carrinho">
+          <div class="cart-header"><strong>Seu carrinho</strong><button class="btn btn-outline" id="limpar">Limpar</button></div>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="summary">
+            <div>
+              <label for="bairro">Bairro para entrega</label>
+              <select id="bairro">
+                <option value="">Selecione</option>
+                <option value="Bertioga Centro">Bertioga Centro — R$ 8,00</option>
+                <option value="Indaiá">Indaiá — R$ 4,00</option>
+                <option value="Vista Linda">Vista Linda — R$ 5,00</option>
+                <option value="Sesc">Sesc — R$ 6,00</option>
+                <option value="Guaratuba">Guaratuba — R$ 9,00</option>
+              </select>
+            </div>
+            <div>
+              <label for="nome">Seu nome</label>
+              <input id="nome" placeholder="Como devemos chamar você?"/>
+            </div>
+            <div>
+              <label for="endereco">Endereço (opcional)</label>
+              <textarea id="endereco" rows="2" placeholder="Rua, número, complemento"></textarea>
+            </div>
+            <div style="display:grid;gap:6px">
+              <div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+              <div style="display:flex;justify-content:space-between"><span>Taxa de entrega</span><strong id="frete">R$ 0,00</strong></div>
+              <div style="display:flex;justify-content:space-between;font-size:18px"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+            </div>
+            <button class="btn btn-primary" id="finalizar">Finalizar no WhatsApp</button>
+            <small style="color:#8b6f63">Ao finalizar, abriremos o WhatsApp com o resumo do pedido para <strong>(13) 99662-7935</strong>.</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="rastreador" class="section">
+      <div class="container card tracker">
+        <h3>Status do seu pedido</h3>
+        <div class="steps" id="steps">
+          <!-- passos dinâmicos -->
+        </div>
+        <div style="margin-top:10px;color:#6a554b" id="eta"></div>
+        <small style="color:#8b6f63">O rastreamento é estimado e atualizado automaticamente neste dispositivo.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div><strong>Doces Da Mari</strong> — Feito com amor em Bertioga 💗</div>
+      <div>
+        <a class="btn btn-outline" href="https://www.instagram.com/docesdamari013/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-primary" id="footer-whatsapp" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      </div>
+      <small>Formas de pagamento: Pix, débito e crédito. © <span id="year"></span></small>
+    </div>
+  </footer>
+
+  <script>
+    const PHONE = '5513996627935';
+    const formatBRL = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+    // Tabela de fretes
+    const FRETES = {
+      'Bertioga Centro': 8,
+      'Indaiá': 4,
+      'Vista Linda': 5,
+      'Sesc': 6,
+      'Guaratuba': 9
+    };
+
+    // Cardápio (edite livremente)
+    // Cardápio (edite livremente)
+const MENU = [
+  { id:'pote-chocolatudo', nome:'Bolo de Pote — Chocolatudo', preco:10, categoria:'Bolos de pote', img:'brigadeiro.png', tempoPrep:12 },
+  { id:'pote-choconinho',  nome:'Bolo de Pote — Choconinho', preco:10, categoria:'Bolos de pote', img:'choco2.png', tempoPrep:12 },
+  { id:'pote-ninho',       nome:'Bolo de Pote — Ninho', preco:10, categoria:'Bolos de pote', img:'ninho.png', tempoPrep:12 },
+  { id:'pote-prestigio',   nome:'Bolo de Pote — Prestígio', preco:10, categoria:'Bolos de pote', img:'', tempoPrep:12 },
+  { id:'pote-churros',     nome:'Bolo de Pote — Churros', preco:10, categoria:'Bolos de pote', img:'', tempoPrep:12 },
+
+  { id:'pudim-tradicional', nome:'Pudim', preco:8, categoria:'Pudim', img:'', tempoPrep:5 },
+
+  { id:'slice-chocolatudo', nome:'Slice Cake — Chocolatudo', preco:12, categoria:'Slice cake', img:'', tempoPrep:10 },
+  { id:'slice-choconinho',  nome:'Slice Cake — Choconinho', preco:12, categoria:'Slice cake', img:'', tempoPrep:10 },
+  { id:'slice-cenoura',     nome:'Slice Cake — Cenoura com Chocolate', preco:12, categoria:'Slice cake', img:'', tempoPrep:10 }
+]
+
+      
+
+    // Render do menu
+    const grid = document.getElementById('menu-grid');
+    const groupBy = (arr, key) => arr.reduce((acc,cur)=>{(acc[cur[key]]??=[]).push(cur);return acc;},{});
+    const grupos = groupBy(MENU,'categoria');
+    Object.entries(grupos).forEach(([categoria,itens])=>{
+      const h = document.createElement('div'); h.className='item'; h.style.gridColumn='1/-1';
+      h.innerHTML = `<h4 style="margin:16px 0 6px;color:var(--caramel)">${categoria}</h4>`;
+      grid.appendChild(h);
+      itens.forEach(prod=>{
+        const el = document.createElement('div'); el.className='item card';
+        el.innerHTML = `
+          
+      
+            <h4>${prod.nome}</h4>
+            <div class="price">${formatBRL(prod.preco)}</div>
+            <div class="qty">
+              <button data-action="menos" aria-label="Diminuir">–</button>
+              <input data-id="${prod.id}" type="number" min="0" value="0" style="width:56px;text-align:center;border:1px solid #efdcd5;border-radius:8px;padding:6px 8px"/>
+              <button data-action="mais" aria-label="Aumentar">+</button>
+            </div>
+          </div>`;
+        // listeners
+        const [btnMenos, input, btnMais] = el.querySelectorAll('button, input, button');
+        btnMenos.addEventListener('click',()=>{input.value=Math.max(0, +input.value-1); syncFromInputs();});
+        btnMais.addEventListener('click',()=>{input.value=+input.value+1; syncFromInputs();});
+        input.addEventListener('change', syncFromInputs);
+        grid.appendChild(el);
+      });
+    });
+
+    // Estado do carrinho
+    const state = JSON.parse(localStorage.getItem('doces_mari_state')||'{}');
+    const cart = state.cart || {}; // {id: qty}
+    const order = state.order || null; // {id, createdAt, steps, etaMs}
+
+    // Aplica quantidades salvas
+    MENU.forEach(p=>{
+      const qty = cart[p.id]||0;
+      const input = document.querySelector(`input[data-id="${p.id}"]`);
+      if(input) input.value = qty;
+    });
+
+    // Carrinho UI
+    const cartList = document.getElementById('cart-items');
+    const subtotalEl = document.getElementById('subtotal');
+    const freteEl = document.getElementById('frete');
+    const totalEl = document.getElementById('total');
+
+    const bairroSel = document.getElementById('bairro');
+    const nomeEl = document.getElementById('nome');
+    const endEl = document.getElementById('endereco');
+
+    const calcSubtotal = () => Object.entries(cart).reduce((acc,[id,qty])=>{
+      const prod = MENU.find(p=>p.id===id); return acc + (prod? prod.preco*qty : 0);
+    },0);
+
+    function renderCart(){
+      cartList.innerHTML='';
+      Object.entries(cart).forEach(([id,qty])=>{
+        if(!qty) return; const prod = MENU.find(p=>p.id===id); if(!prod) return;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <div><strong>${prod.nome}</strong><br><small class="muted">${formatBRL(prod.preco)} x ${qty}</small></div>
+          <div class="cart-item-qty">
+            <button data-id="${id}" data-delta="-1">–</button>
+            <span>${qty}</span>
+            <button data-id="${id}" data-delta="1">+</button>
+          </div>
+          <div><strong>${formatBRL(prod.preco*qty)}</strong></div>`;
+        row.querySelectorAll('button').forEach(b=>{
+          b.addEventListener('click',()=>{
+            const id=b.dataset.id, d=+b.dataset.delta; cart[id]=Math.max(0,(cart[id]||0)+d);
+            syncToInputs(); save(); renderCart();
+          })
+        });
+        cartList.appendChild(row);
+      });
+
+      const frete = FRETES[bairroSel.value] || 0;
+      subtotalEl.textContent = formatBRL(calcSubtotal());
+      freteEl.textContent = formatBRL(frete);
+      totalEl.textContent = formatBRL(calcSubtotal()+frete);
+    }
+
+    function syncFromInputs(){
+      document.querySelectorAll('#menu-grid input[type="number"]').forEach(inp=>{
+        cart[inp.dataset.id] = Math.max(0, +inp.value|0);
+      });
+      save(); renderCart();
+    }
+    function syncToInputs(){
+      Object.entries(cart).forEach(([id,qty])=>{
+        const inp = document.querySelector(`input[data-id="${id}"]`); if(inp) inp.value=qty;
+      });
+    }
+
+    document.getElementById('limpar').addEventListener('click',()=>{
+      Object.keys(cart).forEach(k=>delete cart[k]); save(); syncToInputs(); renderCart();
+    });
+
+    // WhatsApp
+    function buildWhatsAppText(){
+      const itens = Object.entries(cart).filter(([_,q])=>q>0).map(([id,q])=>{
+        const p = MENU.find(x=>x.id===id); return `• ${p.nome} — ${q} un (${formatBRL(p.preco)})`;
+      }).join('\n');
+      const frete = FRETES[bairroSel.value]||0;
+      const total = calcSubtotal()+frete;
+      const nome = nomeEl.value?.trim()||'Cliente';
+      const end = endEl.value?.trim();
+      const bairro = bairroSel.value||'A combinar';
+      const header = `Olá, sou ${nome}! Quero fazer um pedido pelo site Doces Da Mari.`;
+      const entrega = `\nBairro: ${bairro}${end?`\nEndereço: ${end}`:''}`;
+      const pagamento = `\nPagamento: Pix/débito/crédito`;
+      const resumo = `\n\nItens:\n${itens || '—'}\n\nTaxa de entrega: ${formatBRL(frete)}\nTotal: ${formatBRL(total)}`;
+      return encodeURIComponent([header, entrega, pagamento, resumo].join('\n'));
+    }
+
+    function openWhatsApp(){
+      const url = `https://wa.me/${PHONE}?text=${buildWhatsAppText()}`;
+      window.open(url,'_blank');
+    }
+
+    document.getElementById('finalizar').addEventListener('click',()=>{
+      if(!Object.values(cart).some(q=>q>0)){
+        alert('Seu carrinho está vazio. Adicione itens para continuar.');
+        return;
+      }
+      startOrderFlow();
+      openWhatsApp();
+    });
+
+    // Links rápidos de WhatsApp
+    const updateQuickLinks = ()=>{
+      const url = `https://wa.me/${PHONE}?text=${buildWhatsAppText()}`;
+      document.getElementById('top-whatsapp').href = url;
+      document.getElementById('footer-whatsapp').href = url;
+    }
+
+    // Rastreador simples
+    const stepsEl = document.getElementById('steps');
+    const etaEl = document.getElementById('eta');
+
+    function startOrderFlow(){
+      const prepMs = estimatePrepMs();
+      const now = Date.now();
+      const stages = [
+        { key:'recebido',    nome:'Recebido',      eta: now },
+        { key:'preparando',  nome:'Preparando',    eta: now + prepMs*0.5 },
+        { key:'pronto',      nome:'Pronto',        eta: now + prepMs },
+        { key:'entrega',     nome:'Saiu para entrega / Retirada', eta: now + prepMs + 15*60*1000 }
+      ];
+      const newOrder = { id: 'ord-'+now, createdAt: now, steps: stages, etaMs: stages.at(-1).eta };
+      state.order = newOrder; save(); renderTracker();
+    }
+
+    function estimatePrepMs(){
+      // 10–30 min base + 2 min por item
+      const base = 10 + Math.floor(Math.random()*21); // minutos
+      const items = Object.values(cart).reduce((a,b)=>a+b,0);
+      return (base + items*2) * 60 * 1000;
+    }
+
+    function renderTracker(){
+      stepsEl.innerHTML='';
+      const o = state.order; if(!o){ stepsEl.innerHTML='<em>Nenhum pedido em andamento.</em>'; etaEl.textContent=''; return; }
+      const now = Date.now();
+      o.steps.forEach(s=>{
+        const done = now >= s.eta;
+        const div = document.createElement('div'); div.className='step';
+        div.style.background = done ? '#eefaf1' : 'var(--mint)';
+        div.style.borderColor = done ? '#cdebd5' : '#d7f3e6';
+        div.innerHTML = `<h5>${s.nome} ${done?'✅':''}</h5><small>${done?'Concluído':'Previsto para'} ${new Date(s.eta).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</small>`;
+        stepsEl.appendChild(div);
+      });
+      const msLeft = o.etaMs - now;
+      if(msLeft>0){
+        const m = Math.max(0, Math.floor(msLeft/60000));
+        etaEl.textContent = `Estimativa para concluir: ~ ${m} min`;
+      } else {
+        etaEl.textContent = 'Pedido concluído 🎉';
+      }
+    }
+
+    // Persistência
+    function save(){
+      localStorage.setItem('doces_mari_state', JSON.stringify({ cart, order: state.order }));
+      updateQuickLinks();
+    }
+
+    setInterval(renderTracker, 1000*30); // atualiza a cada 30s
+
+    // Inicial
+    document.getElementById('year').textContent = new Date().getFullYear();
+    bairroSel.addEventListener('change', ()=>{ save(); renderCart(); });
+    nomeEl.addEventListener('input', updateQuickLinks); endEl.addEventListener('input', updateQuickLinks);
+    syncFromInputs(); renderCart(); renderTracker(); updateQuickLinks();
+  </script>
+</body>
+</html>
+
+<img src="C:\Users\Usuário\Documents\CURRÍCULO\Nova pasta\Doces Da Mari — Bolos de Pote & Doces_files\brigadeiro.png" alt="">
